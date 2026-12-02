@@ -35,9 +35,21 @@ The app should use simple wording that makes sense to someone who knows very lit
 | Missing mileage | Please enter your car's mileage. | Invalid input |
 | Incorrect mileage | Mileage can't be lower than your last entry. | Invalid input |
 | Incorrect date | The date can't be in the future. | Date validation failed |
+| Malformed date | Please enter a valid date. | Date validation failed |
+| Missing make | Please enter the car's make. | Invalid input |
+| Missing model | Please enter the car's model. | Invalid input |
+| Missing year | Please enter the car's year. | Invalid input |
+| Malformed mileage | Please enter a whole number for mileage. | Invalid input |
+| Negative or fractional mileage | Mileage must be a non-negative whole number. | Invalid input |
+| Empty completion date | Please enter the completion date. | Invalid input |
+| Empty completion mileage | Please enter the completion mileage. | Invalid input |
+| Duplicate phone | This phone number is already registered. Sign in instead. | Account conflict |
+| Loading | Loading... | Please wait |
+| Saving | Saving... | Please wait |
 | No schedule available | We don't have a schedule for this car yet. Check your owner's manual or ask a mechanic. | No data found |
 | Empty history | No maintenance recorded yet. | No records available |
 | Invalid Email | Please enter a valid email address.| Response invalid |
+| Saved completion | Saved. Next [task] due at [next due mileage or date]. | Saved |
 
 Every maintenance task must include this message:
 
@@ -63,6 +75,7 @@ The contrast ratios below are calculated against the backgrounds shown. They sti
 | Error | `#B91C1C` | Error messages | 6.4:1 vs. `#F8FAFC` |
 | Border | `#64748B` | Form fields and button borders | 4.5:1 vs. `#F8FAFC` |
 | Primary hover | `#1E40AF` | Primary buttons when hovered over | 7.8:1 vs. `#F8FAFC` |
+| Secondary hover | `#EFF6FF` | Secondary buttons when hovered over | 6.16:1 blue text vs. this hover background |
 
 ### Color rules
 
@@ -130,13 +143,13 @@ We'll use an 8px base unit throughout the app so the spacing stays consistent.
 - **Keyboard focus:** Show a visible 2px outline with a 2px offset.
 - **Disabled:** Make the button look inactive and stop it from being clicked.
 - **Error:** Show an error message beside the relevant field or action.
-- **Behaviour:** If saving takes time, show that it's happening and prevent the same action from being submitted twice.
+- **Behaviour:** If loading takes time, show "Loading..." and prevent interacting controls as needed. If saving takes time, show "Saving..." and prevent the same action from being submitted twice.
 
 ### Button (secondary)
 
 - **Appearance:** White background, blue text, 2px blue border, 8px rounded corners and a minimum height of 44px.
 - **Text:** Use for actions such as "Cancel" and "View history."
-- **Hover:** Add a light-blue background, making sure the text stays readable.
+- **Hover:** Use `#EFF6FF` as the light-blue background. Keep the blue text readable.
 - **Keyboard focus:** Use the same visible outline as the primary button.
 - **Disabled:** Make it look inactive and prevent it from being used.
 - **Error:** Show errors in a message rather than only changing the button's colour.
@@ -149,7 +162,7 @@ We'll use an 8px base unit throughout the app so the spacing stays consistent.
 - **Keyboard focus:** Clickable cards must work with a keyboard and have a visible outline.
 - **Disabled:** If an action isn't available, make that clear without hiding the card's information.
 - **Error:** Show a message explaining the problem inside or beside the card.
-- **Maintenance status:** Use labels such as "Due soon," "Due now" and "Overdue." Don't rely on colour alone.
+- **Maintenance status:** Use labels such as "Due soon," "Due now" and "Overdue." Do not invent a separate "Upcoming" status or a due threshold in UI code; show the computed due mileage or date from the schedule. Don't rely on colour alone.
 
 ### Form field
 
@@ -161,7 +174,7 @@ We'll use an 8px base unit throughout the app so the spacing stays consistent.
 - **Disabled:** Make the field look inactive and prevent changes.
 - **Error:** Show what's wrong next to the field and explain how to fix it. The message must also be available to assistive technology.
 - **Validation:** If something is entered incorrectly, keep the value so the user doesn't have to type it again. Don't save invalid information.
-- **Input rules:** Mileage must be a non-negative whole number. Completion dates can't be in the future, and completion mileage can't be lower than the last recorded mileage.
+- **Input rules:** Mileage must be a non-negative whole number. Completion dates can't be in the future. For a completion dated today, mileage can't be lower than the last recorded mileage. Past-dated completions may use lower mileage and must not reduce the car's current mileage; a higher mileage advances the car's current mileage.
 
 ### Navigation
 
@@ -203,7 +216,7 @@ The app should meet WCAG 2.2 AA requirements.
 
 ### Simple
 
-- [x] Six defined colours are listed.
+- [x] Seven defined colours are listed.
 - [x] One font family is used.
 - [x] All spacing follows the 8px scale.
 
