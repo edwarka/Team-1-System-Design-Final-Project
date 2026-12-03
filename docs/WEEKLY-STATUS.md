@@ -125,3 +125,23 @@ This is the one file your instructor checks each week. Keep each entry short: so
 - **AI use:** *Copiolet used to develop validation build.*
 - **Change request:** *None*
 - **Instructor response:** *jLyst: Approved*
+
+---
+
+## Week [7] — [12/2/2026]
+
+- **Done:** 
+  - *Michal: Completed fix coverage, no silent drift, doc consistency, and re-run. Reviewed changes made to docs.*
+  - *Delorean: Completed fix coverage, no silent drift, doc consistency, and re-run. Reviewed changes made to docs.*
+  - *Kaleb:  Completed fix coverage, no silent drift, doc consistency, and re-run. Reviewed changes made to docs. Updated weekly status.*
+  - *Nasif: Completed fix coverage, no silent drift, doc consistency, and re-run. Reviewed changes made to docs.*
+- **Next:**
+  - *Michal: Build AI-assisted build produced by following Part B of the Build & Test guide against Tasks — P1 first, then P2 if time allows — and published on GitHub Pages; final sign-off on all documents (each document's approval line); presentation prep. Review changes made to docs.*
+  - *Delorean: Build AI-assisted build produced by following Part B of the Build & Test guide against Tasks — P1 first, then P2 if time allows — and published on GitHub Pages; final sign-off on all documents (each document's approval line); presentation prep. Review changes made to docs.*
+  - *Kaleb:  Build AI-assisted build produced by following Part B of the Build & Test guide against Tasks — P1 first, then P2 if time allows — and published on GitHub Pages; final sign-off on all documents (each document's approval line); presentation prep. Review changes made to docs. Update weekly status.*
+  - *Nasif: Build AI-assisted build produced by following Part B of the Build & Test guide against Tasks — P1 first, then P2 if time allows — and published on GitHub Pages; final sign-off on all documents (each document's approval line); presentation prep. Review changes made to docs.*
+- **Blockers:** *N/A*
+- **Open questions:** *N/A*
+- **AI use:** *Copiolet used to develop validation build/re-run.*
+- **Change request:** *None*
+- **Instructor response:** **
