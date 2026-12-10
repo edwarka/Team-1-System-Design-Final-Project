@@ -1,4 +1,4 @@
-import { createDriver, createSession } from '../data.js';
+import { createDriver, createSession, getOwnedCar, storeSession } from '../data.js';
 
 const SESSION_FAILURE_MESSAGE = "Your account was created, but you're not signed in yet.";
 const SUCCESS_MESSAGE = "You're signed in to a new account. No car has been saved yet.";
@@ -57,8 +57,13 @@ export default {
         });
         sessionStore.token = session.token;
         sessionStore.driver_id = session.driver_id;
+        storeSession(session);
         form.password = '';
         form.success = true;
+        const car = await getOwnedCar();
+        window.setTimeout(() => {
+          window.location.hash = car ? '#/car' : '#/car/setup';
+        }, 100);
       } catch (error) {
         sessionStore.token = null;
         sessionStore.driver_id = null;

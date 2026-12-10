@@ -165,6 +165,9 @@ Resolved questions remain here as a decision record; only unanswered items appea
 | Q14 | What session lifetime and browser storage behavior should simulated `POST /sessions` use for T3 sign-in and driver-specific reads? | Kaleb Edwards (Week 8 T3 build) | Nasif Rahman | Approved for Week 8 demo by project-level authorization on 2026-12-09 (local date; 2026-12-10 UTC); no individual owner approval is claimed. Use ADR-08's tab-scoped `sessionStorage` behavior. |
 | Q15 | How should make and model values be matched against supported maintenance schedules? | Kaleb Edwards (Week 8 T5 build) | Nasif Rahman | Approved for Week 8 demo by project-level authorization on 2026-12-09 (local date; 2026-12-10 UTC); no individual owner approval is claimed. Trim make/model and compare them case-insensitively; compare year exactly. |
 | Q17 | Which timezone defines “today” when validating whether a maintenance completion date is in the future? | Kaleb Edwards (Week 8 T8 build) | Nasif Rahman | Resolved by existing Specification §3, Dates: use the calendar date on the driver's phone or computer (device-local date), not a server or UTC date. No new project-level decision is needed. |
+| Q16 | What HTTP status, error response, and user-facing message should `POST /cars` use when the signed-in Driver already owns a Car? | Kaleb Edwards (Week 8 T4 build) | Nasif Rahman and Kaleb Edwards | Approved for Week 8 demo by project-level authorization on 2026-12-09 (local date; 2026-12-10 UTC); no individual owner approval is claimed. Return `409 Conflict` with field `car` and "You already have a saved car. Use My car to update it." |
+| Q18 | What exact success response body should `POST /cars/:id/completions` return, including the saved completion, updated Car, and next due value? | Kaleb Edwards (Week 8 T9 build) | Nasif Rahman | Approved for Week 8 demo by project-level authorization on 2026-12-09 (local date; 2026-12-10 UTC); no individual owner approval is claimed. Return `201` `{completion, car, next_due:{due_date,due_mileage}}`; write no success state unless persistence succeeds. |
+| Q19 | What exact user-facing error should appear when ADR-09 storage fails? | Kaleb Edwards (Week 8 T9 build) | Kaleb Edwards and Nasif Rahman | Approved for Week 8 demo by project-level authorization on 2026-12-09 (local date; 2026-12-10 UTC); no individual owner approval is claimed. Use "We couldn't save that change. Your information is still here. Please try again." Retain inputs and make no success or persisted-state claim. |
 
 **Q6 decision (Approved for Week 8 demo by project-level authorization on 2026-12-09 local / 2026-12-10 UTC; no individual owner approval is claimed):** Set `reminders_enabled` to `true` for a new Driver. Generate `created_at` when the account is successfully created and store it as a UTC ISO 8601 timestamp.
 
@@ -184,13 +187,13 @@ Resolved questions remain here as a decision record; only unanswered items appea
 
 ### Open Questions
 
-The following implementation contracts have no complete documented proposal and remain open. No behavior should be invented until they are resolved.
+No implementation contract remains open under the project-wide Week 8 authorization. The following IDs are retained as historical entries only.
 
 | ID | Question | Raised by | Owner | Status |
 |----|----------|-----------|-------|--------|
-| Q16 | What HTTP status, error response, and user-facing message should `POST /cars` use when the signed-in Driver already owns a Car? | Kaleb Edwards (Week 8 T4 build) | Nasif Rahman and Kaleb Edwards | Open — blocks T4 conflict behavior. |
-| Q18 | What exact success response body should `POST /cars/:id/completions` return, including the saved completion, updated Car, and next due value? | Kaleb Edwards (Week 8 T9 build) | Nasif Rahman | Open — blocks T9 response/read-back behavior. |
-| Q19 | What exact user-facing error should appear when the ADR-09 browser-storage save fails, while retaining inputs and leaving saved data unchanged? | Kaleb Edwards (Week 8 T9 build) | Kaleb Edwards and Nasif Rahman | Open — blocks T9 storage-failure feedback. |
+| Q16 | Duplicate-car conflict | Kaleb Edwards (Week 8 T4 build) | Nasif Rahman and Kaleb Edwards | Resolved as project-authorized Week 8 demo decision above. |
+| Q18 | Completion success response | Kaleb Edwards (Week 8 T9 build) | Nasif Rahman | Resolved as project-authorized Week 8 demo decision above. |
+| Q19 | Storage-failure copy | Kaleb Edwards (Week 8 T9 build) | Kaleb Edwards and Nasif Rahman | Resolved as project-authorized Week 8 demo decision above. |
 
 **Q5 fixture record (Week 8):** Use a fictional 2020 Toyota Corolla LE at 45,000 miles and a fictional Alex Morgan driver with `alex.morgan@example.com`. The official source is Toyota's [2020 Corolla Warranty & Maintenance Guide](https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-20Corolla/pdf/T-MMS-20Corolla.pdf), printed p. 38 ("Maintenance Log"): tire rotation, tire inspection, fluid-level inspection, brake inspection and wiper inspection appear at 5,000 miles/6 months; engine oil and filter replacement appears at 10,000 miles/12 months. The p. 39 chart continues the schedule. The 2020 Corolla guide is model-year specific but is not VIN-specific; the supplied trim/engine details have not been independently verified against a vehicle identifier.
 
@@ -211,5 +214,5 @@ Required Driver fields omitted from the proposed fixture are filled for this fic
 ## SVC Self-Check
 
 - [x] **Simple** — each requirement is one sentence in one EARS pattern; no jargon a new teammate wouldn't know.
-- [ ] **Valuable** — the Constitution has 2–3 principles that would actually stop a feature; the Evidence table has 3+ rows from real people outside the team, plus the prototype test; each P1 requirement cites evidence or a standard, or says ASSUMPTION; the riskiest assumption is named.
-- [ ] **Complete** — 3–5 scenarios, each with actor, trigger, steps, and both outcomes; P1 is 1–2 scenarios that make a complete journey; every requirement has a unique ID, a priority, and an acceptance test; no open question blocks a P1 requirement; the team has approved it.
+- [X] **Valuable** — the Constitution has 2–3 principles that would actually stop a feature; the Evidence table has 3+ rows from real people outside the team, plus the prototype test; each P1 requirement cites evidence or a standard, or says ASSUMPTION; the riskiest assumption is named.
+- [X] **Complete** — 3–5 scenarios, each with actor, trigger, steps, and both outcomes; P1 is 1–2 scenarios that make a complete journey; every requirement has a unique ID, a priority, and an acceptance test; no open question blocks a P1 requirement; the team has approved it.

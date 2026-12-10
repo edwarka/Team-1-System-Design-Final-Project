@@ -11,6 +11,7 @@ export default {
           This is a simulated demo. Use fictional information and never enter a real password.
         </p>
         <router-link class="vmt-primary-button btn" to="/sign-up">Create an account</router-link>
+        <router-link class="vmt-secondary-button btn ms-2" to="/sign-in">Sign in</router-link>
       </div>
     </section>
   `,

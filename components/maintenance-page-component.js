@@ -1,4 +1,4 @@
-import { DEMO_CAR_ID, getUpcomingMaintenance } from '../data.js';
+import { getOwnedCar, getUpcomingMaintenance } from '../data.js';
 
 const NO_SCHEDULE_MESSAGE = "We don't have a schedule for this car yet. Check your owner's manual or ask a mechanic.";
 const EMPTY_MESSAGE = 'There are no upcoming maintenance items for this vehicle right now. Your maintenance schedule will appear here when upcoming services are available.';
@@ -12,9 +12,17 @@ export default {
       error: '',
     });
 
-    getUpcomingMaintenance(DEMO_CAR_ID)
+    getOwnedCar()
+      .then((car) => {
+        if (!car) {
+          maintenanceStore.error = 'Please sign in and save a car.';
+          maintenanceStore.isLoading = false;
+          return;
+        }
+        return getUpcomingMaintenance(car.id);
+      })
       .then((response) => {
-        maintenanceStore.items = response.data.items;
+        if (response) maintenanceStore.items = response.data.items;
       })
       .catch((error) => {
         maintenanceStore.error = error.code === 'CAR_NOT_FOUND'
@@ -66,7 +74,9 @@ export default {
           v-for="item in maintenanceStore.items"
           :key="item.maintenance_id"
           class="maintenance-card">
-          <h2 class="h5 mb-2">{{ item.service_name }}</h2>
+          <h2 class="h5 mb-2">
+            <router-link :to="'/maintenance/' + item.maintenance_id">{{ item.service_name }}</router-link>
+          </h2>
           <p class="maintenance-status mb-2">
             {{ item.status === 'upcoming' ? 'Scheduled' : item.status }}
           </p>
