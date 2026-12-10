@@ -2,7 +2,7 @@
 
 > **When:** Week 1 · **Owner:** Product Owner (Michal Broniek) · **Done when:** every item in the SVC Self-Check at the end is true.
 >
-> **Sponsor decision:** Go / No-go · **By:** ___ · **Date:** ___
+> **Sponsor decision:** Go — approved for the Week 8 demo by project-level authorization on 2026-12-09 (local date; 2026-12-10 UTC). No named sponsor approval is claimed.
 >
 > **Filled-in Example:** `docs/examples/business-case-example.md`
 

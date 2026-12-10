@@ -56,6 +56,12 @@ function normalizePhone(phone) {
   return typeof phone === 'string' ? phone.replace(/[\s().-]/g, '') : '';
 }
 
+function matchesVehicleSchedule(schedule, car) {
+  return schedule.make.trim().toLowerCase() === car.make.trim().toLowerCase()
+    && schedule.model.trim().toLowerCase() === car.model.trim().toLowerCase()
+    && schedule.year === car.year;
+}
+
 function createApiError(message, status, field) {
   const error = new Error(message);
   error.status = status;
@@ -164,9 +170,7 @@ export async function getUpcomingMaintenance(carId) {
   ]);
   const car = cars.find((row) => row.id === carId);
   const matchingSchedules = car
-    ? schedules.filter((row) => (
-      row.make === car.make && row.model === car.model && row.year === car.year
-    ))
+    ? schedules.filter((row) => matchesVehicleSchedule(row, car))
     : [];
 
   if (!car || matchingSchedules.length === 0) {
@@ -252,7 +256,7 @@ export async function getDemoFixture() {
   }
 
   const supportedSchedule = maintenanceSchedules.filter((row) => (
-    row.make === car.make && row.model === car.model && row.year === car.year
+    matchesVehicleSchedule(row, car)
   ));
   if (supportedSchedule.length === 0) {
     throw new Error('The T1 sample Car has no supported maintenance schedule.');
