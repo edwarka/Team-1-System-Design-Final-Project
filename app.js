@@ -4,6 +4,7 @@ import NavbarComponent from './components/navbar-component.js';
 import CollectionPageComponent from './components/collection-page-component.js';
 import ItemDetailPageComponent from './components/item-detail-page-component.js';
 import MaintenancePageComponent from './components/maintenance-page-component.js';
+import SignupPageComponent from './components/signup-page-component.js';
 import { getItems } from './data.js';
 
 const routes = [
@@ -18,6 +19,10 @@ const routes = [
   {
     path: '/car',
     component: MaintenancePageComponent,
+  },
+  {
+    path: '/sign-up',
+    component: SignupPageComponent,
   },
   {
     path: '/items',
@@ -36,6 +41,10 @@ const router = VueRouter.createRouter({
 
 const app = Vue.createApp({
   setup() {
+    const sessionStore = Vue.reactive({
+      token: null,
+      driver_id: null,
+    });
     const itemsStore = Vue.reactive({
       items: [],
       isLoading: true,
@@ -56,6 +65,7 @@ const app = Vue.createApp({
       });
 
     Vue.provide('itemsStore', itemsStore);
+    Vue.provide('sessionStore', sessionStore);
 
     return {};
   },

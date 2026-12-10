@@ -36,3 +36,92 @@ body {
 .maintenance-status {
   font-weight: 600;
 }
+
+.signup-page {
+  max-width: 720px;
+}
+
+.signup-card {
+  background: #fff;
+  border: 1px solid #64748B;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.signup-notice,
+.signup-help {
+  color: #475569;
+}
+
+.signup-help,
+.signup-field-error {
+  font-size: 0.875rem;
+  margin-top: 8px;
+}
+
+.signup-field-error {
+  color: #B91C1C;
+}
+
+.signup-page .form-control {
+  border: 1px solid #64748B;
+  border-radius: 8px;
+  min-height: 44px;
+}
+
+.signup-page .form-control:focus-visible,
+.signup-page a:focus-visible,
+.signup-page button:focus-visible,
+.signup-card a:focus-visible {
+  outline: 2px solid #1D4ED8;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.vmt-primary-button,
+.vmt-secondary-button {
+  align-items: center;
+  border-radius: 8px;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  text-decoration: none;
+}
+
+.vmt-primary-button {
+  background: #1D4ED8;
+  border: 1px solid #1D4ED8;
+  color: #fff;
+}
+
+.vmt-primary-button:hover:not(:disabled) {
+  background: #1E40AF;
+  border-color: #1E40AF;
+  color: #fff;
+}
+
+.vmt-primary-button:disabled {
+  background: #64748B;
+  border-color: #64748B;
+  color: #fff;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.vmt-secondary-button {
+  background: #fff;
+  border: 2px solid #1D4ED8;
+  color: #1D4ED8;
+}
+
+.vmt-secondary-button:hover {
+  background: #EFF6FF;
+  color: #1D4ED8;
+}
+
+.vmt-primary-button:focus-visible,
+.vmt-secondary-button:focus-visible {
+  outline: 2px solid #1D4ED8;
+  outline-offset: 2px;
+}

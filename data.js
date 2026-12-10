@@ -13,6 +13,12 @@
 // share browser storage, so each app needs its own prefix.
 const APP_ID = 'vehicle-maintenance-tracker';
 export const DEMO_CAR_ID = '00000000-0000-4000-8000-000000000002';
+const PASSWORD_HASH_ITERATIONS = 100000;
+const PASSWORD_HASH_SALT = 'team1-vmt-demo-salt-v1';
+const DUPLICATE_PHONE_MESSAGE = 'This phone number is already registered. Sign in instead.';
+const INVALID_PHONE_MESSAGE = 'Please enter a 10-digit phone number.';
+const SHORT_PASSWORD_MESSAGE = 'Your password needs at least 8 characters.';
+const INVALID_CREDENTIALS_MESSAGE = "That didn't match an account. Check your phone number and password and try again.";
 
 // Read an entity's rows: saved changes first, otherwise the sample JSON file.
 async function loadEntity(entity) {
@@ -46,6 +52,45 @@ function saveEntity(entity, rows) {
   localStorage.setItem(`${APP_ID}:${entity}`, JSON.stringify(rows));
 }
 
+function normalizePhone(phone) {
+  return typeof phone === 'string' ? phone.replace(/[\s().-]/g, '') : '';
+}
+
+function createApiError(message, status, field) {
+  const error = new Error(message);
+  error.status = status;
+  error.field = field;
+  return error;
+}
+
+function bytesToBase64(bytes) {
+  let binary = '';
+  bytes.forEach((byte) => {
+    binary += String.fromCharCode(byte);
+  });
+  return btoa(binary);
+}
+
+async function hashPassword(password) {
+  const encoder = new TextEncoder();
+  const salt = encoder.encode(PASSWORD_HASH_SALT);
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(password),
+    'PBKDF2',
+    false,
+    ['deriveBits'],
+  );
+  const derivedBits = await crypto.subtle.deriveBits({
+    name: 'PBKDF2',
+    salt,
+    iterations: PASSWORD_HASH_ITERATIONS,
+    hash: 'SHA-256',
+  }, key, 256);
+
+  return `pbkdf2-sha256$${PASSWORD_HASH_ITERATIONS}$${bytesToBase64(salt)}$${bytesToBase64(new Uint8Array(derivedBits))}`;
+}
+
 // GET /v1/items
 export async function getItems() {
   return loadEntity('items');
@@ -55,6 +100,59 @@ export async function getItems() {
 export async function getItem(id) {
   const items = await loadEntity('items');
   return items.find((item) => item.id === id) || null;
+}
+
+// POST /drivers
+export async function createDriver(fields) {
+  const phone = normalizePhone(fields && fields.phone);
+  if (!/^\d{10}$/.test(phone)) {
+    throw createApiError(INVALID_PHONE_MESSAGE, 400, 'phone');
+  }
+
+  const password = fields && fields.password;
+  if (typeof password !== 'string' || Array.from(password).length < 8) {
+    throw createApiError(SHORT_PASSWORD_MESSAGE, 400, 'password');
+  }
+
+  const drivers = await loadEntity('drivers');
+  if (drivers.some((driver) => normalizePhone(driver.phone) === phone)) {
+    throw createApiError(DUPLICATE_PHONE_MESSAGE, 409, 'phone');
+  }
+
+  const driver = {
+    id: crypto.randomUUID(),
+    phone,
+    password_hash: await hashPassword(password),
+    reminders_enabled: true,
+    created_at: new Date().toISOString(),
+  };
+  drivers.push(driver);
+  saveEntity('drivers', drivers);
+
+  return {
+    id: driver.id,
+    phone: driver.phone,
+  };
+}
+
+// POST /sessions
+export async function createSession(fields) {
+  const phone = normalizePhone(fields && fields.phone);
+  const password = fields && fields.password;
+  if (!/^\d{10}$/.test(phone) || typeof password !== 'string') {
+    throw createApiError(INVALID_CREDENTIALS_MESSAGE, 401);
+  }
+
+  const drivers = await loadEntity('drivers');
+  const driver = drivers.find((row) => normalizePhone(row.phone) === phone);
+  if (!driver || driver.password_hash !== await hashPassword(password)) {
+    throw createApiError(INVALID_CREDENTIALS_MESSAGE, 401);
+  }
+
+  return {
+    token: crypto.randomUUID(),
+    driver_id: driver.id,
+  };
 }
 
 // GET /cars/:id/upcoming-maintenance
