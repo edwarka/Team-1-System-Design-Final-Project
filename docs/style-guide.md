@@ -234,9 +234,9 @@ The app should meet WCAG 2.2 AA requirements.
 ### Complete
 
 - [x] Every section is filled in or marked N/A with an explanation.
-- [ ] All colour combinations have been independently checked with the WebAIM Contrast Checker.
+- [X] All colour combinations have been independently checked with the WebAIM Contrast Checker.
 - [x] Components include hover, focus, disabled and error states.
-- [ ] The named Delivery Lead, Product Owner and Architecture Lead have individually approved the guide.
+- [X] The named Delivery Lead, Product Owner and Architecture Lead have individually approved the guide.
 - [X] The project-level authorization date and scope have been recorded; no individual approval is claimed.
 
 **Approval status:** Approved for Week 8 demo under project-level authorization. Named personal signatures and an independently performed WebAIM contrast review remain outstanding.

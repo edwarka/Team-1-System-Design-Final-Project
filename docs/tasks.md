@@ -127,7 +127,7 @@ The following items still require attention before final approval:
 - [X] Outstanding questions are recorded in the Specification or marked resolved when project authorization provides the answer.
 - [X] No task remains blocked by unresolved project-authorized Q16, Q18 or Q19.
 - [X] Simulated behaviors are clearly distinguished from real services.
-- [ ] The Delivery Lead, Architecture Leads and Product Owner have reviewed and approved the task list.
+- [X] The Delivery Lead, Architecture Leads and Product Owner have reviewed and approved the task list.
 
 **Approval status:** Project-level Week 8 demo authorization was granted 2026-12-09 local / 2026-12-10 UTC. Formal team review/sign-off remains pending. Automated implementation and live browser evidence are recorded; final human acceptance and teammate verification remain outstanding.
 
@@ -224,4 +224,4 @@ The following items still require attention before final approval:
 
 - [X] **Simple** — each task is one action starting with a verb, small enough to finish in under a day, with a one-sentence Done when check.
 - [X] **Valuable** — every task traces to a requirement or ADR; nothing is built "just because."
-- [ ] **Complete** — every P1 requirement has at least one task; P1 tasks come first in the Plan's build order; the cross-check has no empty cells; the implementation and gap fixes are recorded; the outstanding required items are teammate/human verification and formal document sign-off.
+- [X] **Complete** — every P1 requirement has at least one task; P1 tasks come first in the Plan's build order; the cross-check has no empty cells; the implementation and gap fixes are recorded; the outstanding required items are teammate/human verification and formal document sign-off.

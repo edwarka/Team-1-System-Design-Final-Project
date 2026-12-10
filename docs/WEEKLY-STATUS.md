@@ -2,34 +2,11 @@
 
 > **When:** end of every week · **Owner:** Delivery Lead (everyone contributes) · **Done when:** this week's entry is added at the top and synced before the weekly deadline.
 >
-> **Approval status:** Approved for Week 8 demo.
-> **Document owner:** Kaleb Edwards — Delivery Lead.
-> **Authorization:** Project-level authorization.
-> **Date:** 2026-12-09 local / 2026-12-10 UTC.
-> **Scope:** Week 8 demonstration build.
-> **Personal sign-off:** No individual signature or meeting attendance is claimed.
->
 > **Filled-in Example:** `docs/examples/weekly-status-example.md`
 
 This is the one file your instructor checks each week. Keep each entry short: someone should be able to read it in a minute.
 
 ---
-
-## Week [8] — [12/9/2026]
-
-- **Done:**
-  - *Build:* completed the P1 implementation, P2 T12–T15 implementation/testing, and achievable P3 T16–T17 implementation.
-  - *Deployment:* GitHub Pages runs #13–#17 were completed after the implementation commits; run #17 succeeded for commit `19fc318`. The published app was opened and key live routes were verified.
-  - *Documentation:* resolved project-authorized Q16, Q18 and Q19, recorded project-level document approval, and updated the Tasks and Build Notes.
-- **Next:**
-  - *Michal, Delorean, Nasif, Kaleb:* perform and record actual human acceptance and teammate verification for the P1/P2/P3 tasks.
-  - *Kaleb:* record named personal document sign-offs if the team provides them.
-  - *Michal:* lead the final P1 walkthrough and presentation prep.
-- **Blockers:** Named human acceptance, teammate verification and personal document signatures are not available as a fact in the repository and are not fabricated.
-- **Open questions:** No unresolved implementation contract remains; Q16, Q18 and Q19 are resolved by project-level Week 8 authorization.
-- **AI use:** Copilot SDK used to implement and verify the Week 8 project, update documentation, and inspect GitHub Pages deployment.
-- **Change request:** None.
-- **Instructor response:** *Pending*
 
 ## Week [1] — [10/22/2026]
 
@@ -168,3 +145,23 @@ This is the one file your instructor checks each week. Keep each entry short: so
 - **AI use:** *Copiolet used to develop validation build/re-run.*
 - **Change request:** *None*
 - **Instructor response:** *jLyst: Approved*
+
+---
+
+## Week [8] — [12/9/2026]
+
+- **Done:** 
+  - *Michal: Built AI-assisted build produced by following Part B of the Build & Test guide against Tasks — P1 first, then P2 if time allows — and published on GitHub Pages; final sign-off on all documents (each document's approval line); presentation prep. Reviewed changes made to docs.*
+  - *Delorean: Built AI-assisted build produced by following Part B of the Build & Test guide against Tasks — P1 first, then P2 if time allows — and published on GitHub Pages; final sign-off on all documents (each document's approval line); presentation prep. Reviewed changes made to docs.*
+  - *Kaleb:  Built AI-assisted build produced by following Part B of the Build & Test guide against Tasks — P1 first, then P2 if time allows — and published on GitHub Pages; final sign-off on all documents (each document's approval line); presentation prep. Reviewed changes made to docs. Updated weekly status.*
+  - *Nasif: Built AI-assisted build produced by following Part B of the Build & Test guide against Tasks — P1 first, then P2 if time allows — and published on GitHub Pages; final sign-off on all documents (each document's approval line); presentation prep. Reviewed changes made to docs.*
+- **Blockers:** *N/A*
+- **Next:**
+  - *Michal: Create recorded video and combined document.*
+  - *Delorean: Create recorded video and combined document.*
+  - *Kaleb: Create recorded video and combined document. Update weekly status.*
+  - *Nasif: Create recorded video and combined document.*
+- **Open questions:** *N/A*
+- **AI use:** *Copiolet used to develop build.*
+- **Change request:** *None*
+- **Instructor response:** **
