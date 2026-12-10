@@ -10,6 +10,7 @@ export default {
       items: [],
       isLoading: true,
       error: '',
+      currentMileage: null,
     });
 
     getOwnedCar()
@@ -19,6 +20,7 @@ export default {
           maintenanceStore.isLoading = false;
           return;
         }
+        maintenanceStore.currentMileage = car.mileage;
         return getUpcomingMaintenance(car.id);
       })
       .then((response) => {
@@ -49,6 +51,12 @@ export default {
       formatMileage(mileage) {
         return new Intl.NumberFormat('en-US').format(mileage);
       },
+      cardStatus(item) {
+        if (maintenanceStore.currentMileage === null) return 'Scheduled';
+        if (maintenanceStore.currentMileage >= item.due_mileage) return 'Overdue';
+        if (item.due_mileage - maintenanceStore.currentMileage <= 500) return 'Due soon';
+        return 'Scheduled';
+      },
     };
   },
   template: /* html */ `
@@ -78,7 +86,7 @@ export default {
             <router-link :to="'/maintenance/' + item.maintenance_id">{{ item.service_name }}</router-link>
           </h2>
           <p class="maintenance-status mb-2">
-            {{ item.status === 'upcoming' ? 'Scheduled' : item.status }}
+            {{ cardStatus(item) }}
           </p>
           <p v-if="hasVerifiedDueDate(item.due_date)" class="mb-1">Due on {{ item.due_date }}</p>
           <p v-if="hasDueMileage(item.due_mileage)" class="mb-0">

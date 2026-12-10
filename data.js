@@ -528,6 +528,47 @@ export async function updateCarMileage(carId, mileage) {
     };
     localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(candidate));
   }
+
+  const drivers = await loadEntity('drivers');
+  const driver = await getSessionDriver();
+  const driverRow = driver ? drivers.find((row) => row.id === driver.id) : null;
+  if (driverRow?.reminders_enabled && typeof driverRow.email === 'string'
+    && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(driverRow.email)) {
+    const [schedules, completions] = await Promise.all([
+      loadEntity('maintenance-schedules'),
+      loadEntity('maintenance-completions'),
+    ]);
+    const newlyDue = schedules
+      .filter((schedule) => matchesVehicleSchedule(schedule, car))
+      .filter((schedule) => {
+        const matching = completions.filter((completion) => (
+          completion.car_id === car.id && completion.schedule_id === schedule.id
+        ));
+        const latest = matching.reduce((result, completion) => {
+          if (!result
+            || completion.completed_date > result.completed_date
+            || (completion.completed_date === result.completed_date
+              && completion.completed_mileage > result.completed_mileage)) return completion;
+          return result;
+        }, null);
+        const baseline = latest ? latest.completed_mileage : car.initial_mileage;
+        const dueMileage = baseline + schedule.interval_miles;
+        return car.mileage < dueMileage && mileageNumber >= dueMileage;
+      });
+    if (newlyDue.length) {
+      const logKey = 'team1-vmt-reminder-log-v1';
+      const existing = JSON.parse(localStorage.getItem(logKey) || '[]');
+      const entries = newlyDue.map((schedule) => ({
+        id: crypto.randomUUID(),
+        driver_id: driverRow.id,
+        task_name: schedule.task_name,
+        email: driverRow.email,
+        created_at: new Date().toISOString(),
+        simulated: true,
+      }));
+      localStorage.setItem(logKey, JSON.stringify([...existing, ...entries]));
+    }
+  }
   return { ...car, mileage: mileageNumber };
 }
 
@@ -553,6 +594,40 @@ export async function getCompletionHistory(carId) {
       return second.completed_mileage - first.completed_mileage;
     });
   return owned;
+}
+
+export async function getReminderSettings() {
+  const driver = await getSessionDriver();
+  if (!driver) return null;
+  const drivers = await loadEntity('drivers');
+  const row = drivers.find((item) => item.id === driver.id);
+  return row ? { reminders_enabled: Boolean(row.reminders_enabled), email: row.email || '' } : null;
+}
+
+export async function updateReminderSettings(remindersEnabled, email) {
+  const driver = await getSessionDriver();
+  if (!driver) throw createApiError('Please sign in again.', 401);
+  const enabled = Boolean(remindersEnabled);
+  const trimmedEmail = typeof email === 'string' ? email.trim() : '';
+  if (enabled && !trimmedEmail) throw createApiError('Please enter an email address.', 400, 'email');
+  if (enabled && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    throw createApiError('Please enter a valid email address.', 400, 'email');
+  }
+  const drivers = await loadEntity('drivers');
+  const updatedDrivers = drivers.map((row) => row.id === driver.id
+    ? { ...row, reminders_enabled: enabled, email: trimmedEmail }
+    : row);
+  await saveEntity('drivers', updatedDrivers);
+  return { reminders_enabled: enabled, email: trimmedEmail };
+}
+
+export function getReminderLog() {
+  try {
+    const entries = JSON.parse(localStorage.getItem('team1-vmt-reminder-log-v1') || '[]');
+    return Array.isArray(entries) ? entries : [];
+  } catch {
+    return [];
+  }
 }
 
 // POST /password-resets

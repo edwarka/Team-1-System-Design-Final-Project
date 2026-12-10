@@ -12,6 +12,7 @@ import MaintenanceCompletePageComponent from './components/maintenance-complete-
 import MileagePageComponent from './components/mileage-page-component.js';
 import HistoryPageComponent from './components/history-page-component.js';
 import ResetPasswordPageComponent from './components/reset-password-page-component.js';
+import RemindersPageComponent from './components/reminders-page-component.js';
 import { getItems, readSession } from './data.js';
 
 const routes = [
@@ -60,6 +61,10 @@ const routes = [
   {
     path: '/reset-password',
     component: ResetPasswordPageComponent,
+  },
+  {
+    path: '/reminders',
+    component: RemindersPageComponent,
   },
   {
     path: '/items',

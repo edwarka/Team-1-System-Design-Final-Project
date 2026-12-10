@@ -25,6 +25,7 @@ export default {
         </router-link>
         <router-link class="btn btn-outline-primary btn-sm" to="/history">History</router-link>
         <router-link class="btn btn-outline-primary btn-sm" to="/car/mileage">Mileage</router-link>
+        <router-link class="btn btn-outline-primary btn-sm" to="/reminders">Reminders</router-link>
         <router-link class="btn btn-outline-primary btn-sm" to="/about">
           <i class="bi bi-info-circle me-1"></i>About
         </router-link>
