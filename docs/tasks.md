@@ -19,7 +19,7 @@ One row per task, P1 first, following the Plan's build order. Each task should t
 
 | ID | Task | Priority | Traces to (R# / ADR) | Depends on | Done when | Status |
 |---|---|---|---|---|---|---|
-| T0 | Scaffold the app using the collection-template starter named in ADR-00. | P1 | ADR-00 | — | The starter template's sample pages open in the browser and the project runs from the repository root. | Not started |
+| T0 | Scaffold the app using the collection-template starter named in ADR-00. | P1 | ADR-00 | — | The starter template's sample pages open in the browser and the project runs from the repository root. | In progress |
 | T1 | Create the shared simulated data service using JSON seed data and browser storage. | P1 | R1, R4–R13, R24–R28 / ADR-00, ADR-03 | T0 | The data service loads the sample sanitized driver, linked car, supported maintenance schedule and an empty completion list; the browser console does not show phone or password hash data. | Not started |
 | T2 | Add simulated account creation with phone number and password validation. | P1 | R24, R27, R28 / ADR-05 | T1 | Signing up with a valid 10-digit phone number and an 8-character password creates a new account; invalid inputs show the specified error messages on the sign-up screen. | Not started |
 | T3 | Add simulated sign-in and driver-specific data access. | P1 | R13, R25, R26 / ADR-05 | T2 | Signing in with the correct demo credentials opens the driver's account, while an incorrect password shows the specified error and does not display another driver's car. | Not started |
@@ -40,6 +40,8 @@ One row per task, P1 first, following the Plan's build order. Each task should t
 | T18 | Run the final acceptance checks against the Specification. | P1 | R1–R15, R24–R28, R32–R34 / ADR-00, ADR-03, ADR-05, ADR-06 | T2–T11 | All P1 acceptance tests pass, and the results are recorded against the relevant requirement IDs. | Not started |
 
 **Status:** Not started · In progress · Done · Blocked (Q#)
+
+**T0 setup note (December 9, 2026):** The collection-template files are scaffolded at the repository root. The root app was served with Node.js because Python is unavailable; the Home, Collection, item-detail and About sample pages rendered in the browser. The starter uses CDN dependencies, so no package installation was required. Teammate verification is still outstanding.
 
 **Note:** T14 and T17 use fabricated data and simulated behavior only, pending approval of the simulation boundaries. No real SMS or email provider is called during the course build. 
 
