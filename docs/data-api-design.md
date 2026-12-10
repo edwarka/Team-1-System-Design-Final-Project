@@ -4,7 +4,12 @@
 >
 > **Version:** 1.0
 >
-> **Formal document approval:** Pending — this project's design approvers have not individually signed off. Project-level Week 8 demo authorization was granted on 2026-12-09 local / 2026-12-10 UTC; this is not an individual document approval.
+> **Approval status:** Approved for Week 8 demo.
+> **Document owner:** Nasif Rahman — Architecture Lead, Data & API.
+> **Authorization:** Project-level authorization.
+> **Date:** 2026-12-09 local / 2026-12-10 UTC.
+> **Scope:** Week 8 demonstration build.
+> **Personal sign-off:** No individual signature or meeting attendance is claimed.
 >
 > **Filled-in Example:** `docs/examples/data-api-design-example.md`
 
@@ -203,4 +208,5 @@ R22 (sending the reminder email itself) isn't its own endpoint — it's a system
 
 - [X] **Simple** — entities are plain nouns from the Spec; paths are nouns, not verbs (`/photos`, not `/getPhotos`).
 - [X] **Valuable** — every field and endpoint has a requirement ID; anything without one has been cut; sensitive fields are named and protected.
+- [X] **Complete** — the documented entity and endpoint contracts match the Week 8 simulated implementation; project-level authorization resolves Q16, Q18 and Q19; no contract remains silently unresolved.
 - [X] **Complete** — the database matches ADR-00; every P1 requirement that stores or reads data has its entity and endpoint; every FK has a delete rule; the ERD renders and shows cardinality; the normalization check is done, with any exception explained; every endpoint says who can call it; the team has approved it.

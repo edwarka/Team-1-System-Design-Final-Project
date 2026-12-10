@@ -1,5 +1,12 @@
 # How to Build & Test From Your Documents
 
+**Approval status:** Approved for Week 8 demo.
+**Document owner:** Not individually assigned in this repository; governance responsibility follows Kaleb Edwards — Delivery Lead, as owner of the Tasks process.
+**Authorization:** Project-level authorization.
+**Date:** 2026-12-09 local / 2026-12-10 UTC.
+**Scope:** Week 8 demonstration build.
+**Personal sign-off:** No individual signature or meeting attendance is claimed.
+
 Before any build, you run a quick prototype test in Week 3. Then you build the product twice, both times with an AI agent, one task at a time:
 
 - **Part A — Validation build (Weeks 6–7):** the agent builds the P1 tasks so you can find gaps in your documents.

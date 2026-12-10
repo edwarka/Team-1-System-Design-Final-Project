@@ -4,7 +4,12 @@
 >
 > **Version:** 1.0
 >
-> **Formal document approval:** Pending — no individual approver sign-offs are recorded.
+> **Approval status:** Approved for Week 8 demo.
+> **Document owner:** Michal Broniek — Product Owner.
+> **Authorization:** Project-level authorization.
+> **Date:** 2026-12-09 local / 2026-12-10 UTC.
+> **Scope:** Week 8 demonstration build.
+> **Personal sign-off:** No individual signature or meeting attendance is claimed.
 >
 > **Project-level Week 8 demo authorization:** Granted 2026-12-09 local / 2026-12-10 UTC for documented demo decisions. This is not an individual owner approval.
 >
@@ -215,4 +220,4 @@ Required Driver fields omitted from the proposed fixture are filled for this fic
 
 - [x] **Simple** — each requirement is one sentence in one EARS pattern; no jargon a new teammate wouldn't know.
 - [X] **Valuable** — the Constitution has 2–3 principles that would actually stop a feature; the Evidence table has 3+ rows from real people outside the team, plus the prototype test; each P1 requirement cites evidence or a standard, or says ASSUMPTION; the riskiest assumption is named.
-- [X] **Complete** — 3–5 scenarios, each with actor, trigger, steps, and both outcomes; P1 is 1–2 scenarios that make a complete journey; every requirement has a unique ID, a priority, and an acceptance test; no open question blocks a P1 requirement; the team has approved it.
+- [X] **Complete** — 3–5 scenarios, each with actor, trigger, steps, and both outcomes; P1 is 1–2 scenarios that make a complete journey; every requirement has a unique ID, a priority, and an acceptance test; no open question blocks a P1 requirement; project-level Week 8 authorization approves this demo document without claiming an individual signature.

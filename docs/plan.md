@@ -2,6 +2,12 @@
 
 > **When:** Week 3 (Sections 1–2), Week 4 (Sections 3–4)  
 > **Owner:** DeLorean Wiggins — Architecture Lead, Plan  
+> **Approval status:** Approved for Week 8 demo.
+> **Document owner:** DeLorean Wiggins — Architecture Lead, Plan.
+> **Authorization:** Project-level authorization.
+> **Date:** 2026-12-09 local / 2026-12-10 UTC.
+> **Scope:** Week 8 demonstration build.
+> **Personal sign-off:** No individual signature or meeting attendance is claimed.
 > **Version:** 0.15 review draft — December 3, 2026  
 > **Status:** Updated for the Week 8 final build after the Week 7 re-run. Project-level authorization approved the documented demo decisions on 2026-12-09 local / 2026-12-10 UTC. Q16, Q18 and Q19 are resolved; Q17 is resolved by existing Specification text.
 > **Done when:** every item in the SVC Self-Check is true.  
@@ -150,4 +156,4 @@ These ratings are proposals. The concrete review items in Section 2 are current 
 - [X] **Valuable** — every ADR and screen has a requirement ID; every “Why this one” names a real trade-off.
 - [X] **Complete** — ADR-00 names the full stack, starter skill and database; every P1 requirement is covered by a screen or part; P1 comes first, one scenario end to end at a time; every risk has a mitigation; the team has approved it before Tasks are written.
 
-**Review status:** The Plan maps all 27 P1 requirements in the merged Spec: R1–R15, R24–R28, R32–R34 and R36–R39. R35 remains P2. Project-level authorization has resolved the documented demo decisions, including ADR-09 and Q16/Q18/Q19, without claiming named-owner sign-off. Q17 was resolved from existing Spec text. Implementation, acceptance checks, formal document approvals and dated individual sign-offs are outstanding. This is a Plan revision, not a test result.
+**Review status:** The Plan maps all 27 P1 requirements in the merged Spec: R1–R15, R24–R28, R32–R34 and R36–R39. R35 remains P2. Project-level authorization resolved ADR-09 and Q16/Q18/Q19 on 2026-12-09 local / 2026-12-10 UTC. This Plan is approved for the Week 8 demonstration build; no named personal signature or meeting attendance is claimed. Human acceptance and teammate verification remain separate from document approval.

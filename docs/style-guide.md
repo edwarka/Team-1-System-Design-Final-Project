@@ -4,9 +4,12 @@
 **Owner:** Delivery Lead (whole team approves)  
 **Version:** 1.0
 
-**Approved on:** ___ by: Delivery Lead (Kaleb Edwards) · Product Owner ___ · Architecture Lead ___
-
-**Project-level Week 8 demo authorization:** 2026-12-09 local / 2026-12-10 UTC. This is project authorization for documented demo presentation decisions, not an individual signed approval or teammate verification.
+**Approval status:** Approved for Week 8 demo.
+**Document owner:** Kaleb Edwards — Delivery Lead.
+**Authorization:** Project-level authorization.
+**Date:** 2026-12-09 local / 2026-12-10 UTC.
+**Scope:** Week 8 demonstration build.
+**Personal sign-off:** No individual signature or meeting attendance is claimed.
 
 ## 1. Brand & Voice
 
@@ -231,9 +234,9 @@ The app should meet WCAG 2.2 AA requirements.
 ### Complete
 
 - [x] Every section is filled in or marked N/A with an explanation.
-- [X] All colour combinations have been checked with the WebAIM Contrast Checker.
+- [ ] All colour combinations have been independently checked with the WebAIM Contrast Checker.
 - [x] Components include hover, focus, disabled and error states.
-- [X] The Delivery Lead, Product Owner and Architecture Lead have approved the guide.
-- [X] The approval date and names have been added.
+- [ ] The named Delivery Lead, Product Owner and Architecture Lead have individually approved the guide.
+- [X] The project-level authorization date and scope have been recorded; no individual approval is claimed.
 
-**Approval status:** Draft. The team still needs to check the colour contrast and approve the guide.
+**Approval status:** Approved for Week 8 demo under project-level authorization. Named personal signatures and an independently performed WebAIM contrast review remain outstanding.

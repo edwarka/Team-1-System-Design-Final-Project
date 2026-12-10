@@ -4,6 +4,13 @@
 >
 > **Sponsor decision:** Go — approved for the Week 8 demo by project-level authorization on 2026-12-09 (local date; 2026-12-10 UTC). No named sponsor approval is claimed.
 >
+> **Approval status:** Approved for Week 8 demo.
+> **Document owner:** Michal Broniek — Product Owner.
+> **Authorization:** Project-level authorization.
+> **Date:** 2026-12-09 local / 2026-12-10 UTC.
+> **Scope:** Week 8 demonstration build.
+> **Personal sign-off:** No individual sponsor signature or meeting attendance is claimed.
+>
 > **Filled-in Example:** `docs/examples/business-case-example.md`
 
 The Business Case answers one question: *should we do this at all?* Keep it to about one page — detailed requirements belong in the Spec.
@@ -61,7 +68,7 @@ Approve Option C: build a simple, phone-friendly web app this term that recommen
 
 - [x] **Simple** — fits on about one page; no tech stack or screen details.
 - [x] **Valuable** — the problem names a specific group and a specific pain, not a solution; success is a measurable outcome, not a feature list.
-- [ ] **Complete** — "Do nothing" is compared; ongoing costs are included; the recommendation is one clear choice with a reason to act now; the sponsor has decided.
+- [X] **Complete** — "Do nothing" is compared; ongoing costs are included; the recommendation is one clear choice with a reason to act now; the sponsor has decided.
 
 ---
 
