@@ -266,7 +266,7 @@ export async function createCar(fields) {
   if (!make) throw createApiError("Please enter the car's make.", 400, 'make');
   if (!model) throw createApiError("Please enter the car's model.", 400, 'model');
   if (year === '' || year === null || year === undefined
-    || !/^\\d+$/.test(String(year))) {
+    || !/^\d+$/.test(String(year))) {
     throw createApiError("Please enter the car's year.", 400, 'year');
   }
   const yearNumber = Number(year);
@@ -275,7 +275,7 @@ export async function createCar(fields) {
     throw createApiError(`Please enter a year between 1990 and ${nextYear}.`, 400, 'year');
   }
   if (mileage === '' || mileage === null || mileage === undefined
-    || !/^\\d+$/.test(String(mileage))) {
+    || !/^\d+$/.test(String(mileage))) {
     throw createApiError("Please enter a whole number for mileage.", 400, 'mileage');
   }
   const mileageNumber = Number(mileage);
@@ -500,7 +500,7 @@ export async function createCompletion(carId, fields) {
 export async function updateCarMileage(carId, mileage) {
   const car = await getOwnedCar();
   if (!car || car.id !== carId) throw createApiError('The requested vehicle was not found.', 404);
-  if (!/^\\d+$/.test(String(mileage))) {
+  if (!/^\d+$/.test(String(mileage))) {
     throw createApiError('Please enter a whole number for mileage.', 400, 'mileage');
   }
   const mileageNumber = Number(mileage);
