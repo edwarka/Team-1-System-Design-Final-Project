@@ -162,7 +162,7 @@ We'll use an 8px base unit throughout the app so the spacing stays consistent.
 - **Keyboard focus:** Clickable cards must work with a keyboard and have a visible outline.
 - **Disabled:** If an action isn't available, make that clear without hiding the card's information.
 - **Error:** Show a message explaining the problem inside or beside the card.
-- **Maintenance status:** Use labels such as "Due soon," "Due now" and "Overdue." Do not invent a separate "Upcoming" status or a due threshold in UI code; show the computed due mileage or date from the schedule. Don't rely on colour alone.
+- **Maintenance status:** For the Week 8 demo's upcoming-maintenance cards, map the API status `upcoming` to the UI label "Scheduled". Do not display "Upcoming" as the UI status and do not implement a due-soon threshold. Display due mileage independently (for example, "Due at 50,000 miles"); show a calendar date only when `due_date` contains a verified date, and omit it when `due_date` is `null`. For completed maintenance where shown, use the documented completed status and corresponding UI label. Don't rely on colour alone.
 
 ### Form field
 

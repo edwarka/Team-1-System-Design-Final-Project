@@ -12,6 +12,7 @@
 // Change this to your app's name. GitHub Pages sites from the same account
 // share browser storage, so each app needs its own prefix.
 const APP_ID = 'vehicle-maintenance-tracker';
+export const DEMO_CAR_ID = '00000000-0000-4000-8000-000000000002';
 
 // Read an entity's rows: saved changes first, otherwise the sample JSON file.
 async function loadEntity(entity) {
@@ -54,6 +55,70 @@ export async function getItems() {
 export async function getItem(id) {
   const items = await loadEntity('items');
   return items.find((item) => item.id === id) || null;
+}
+
+// GET /cars/:id/upcoming-maintenance
+export async function getUpcomingMaintenance(carId) {
+  const [cars, schedules, completions] = await Promise.all([
+    loadEntity('cars'),
+    loadEntity('maintenance-schedules'),
+    loadEntity('maintenance-completions'),
+  ]);
+  const car = cars.find((row) => row.id === carId);
+  const matchingSchedules = car
+    ? schedules.filter((row) => (
+      row.make === car.make && row.model === car.model && row.year === car.year
+    ))
+    : [];
+
+  if (!car || matchingSchedules.length === 0) {
+    const body = {
+      error: {
+        code: 'CAR_NOT_FOUND',
+        message: 'The requested vehicle was not found.',
+      },
+    };
+    const error = new Error(body.error.message);
+    error.status = 404;
+    error.code = body.error.code;
+    error.response = body;
+    throw error;
+  }
+
+  const items = matchingSchedules.map((schedule) => {
+    const taskCompletions = completions.filter((completion) => (
+      completion.car_id === car.id && completion.schedule_id === schedule.id
+    ));
+    const latestCompletion = taskCompletions.reduce((latest, completion) => {
+      if (!latest
+        || completion.completed_date > latest.completed_date
+        || (completion.completed_date === latest.completed_date
+          && completion.completed_mileage > latest.completed_mileage)) {
+        return completion;
+      }
+      return latest;
+    }, null);
+    const baselineMileage = latestCompletion
+      ? latestCompletion.completed_mileage
+      : car.initial_mileage;
+
+    return {
+      maintenance_id: schedule.id,
+      service_name: schedule.task_name,
+      due_date: null,
+      due_mileage: baselineMileage + schedule.interval_miles,
+      status: 'upcoming',
+    };
+  });
+
+  items.sort((first, second) => first.due_mileage - second.due_mileage);
+
+  return {
+    data: {
+      car_id: car.id,
+      items,
+    },
+  };
 }
 
 // POST /v1/items — an example of saving a change.

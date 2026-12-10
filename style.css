@@ -1,3 +1,9 @@
+body {
+  background-color: #F8FAFC !important;
+  color: #1F2937;
+  font-family: system-ui, sans-serif;
+}
+
 .collection-card-image {
   height: 180px;
 }
@@ -12,4 +18,21 @@
 
 .item-detail-image {
   max-height: 320px;
+}
+
+.maintenance-list {
+  display: grid;
+  gap: 16px;
+}
+
+.maintenance-card,
+.maintenance-empty {
+  background: #fff;
+  border: 1px solid #64748B;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.maintenance-status {
+  font-weight: 600;
 }

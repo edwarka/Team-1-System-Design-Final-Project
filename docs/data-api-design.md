@@ -169,7 +169,7 @@ erDiagram
 | R1, R2, R3 | POST | `/cars` | `{make, model, year, mileage}` | `201` new car, sets `initial_mileage` to `mileage` | `400` names the missing field | Member |
 | R1, R13 | GET | `/cars/me` | | `200` driver's own car | `404` no car yet | Member |
 | R16, R17 | PATCH | `/cars/:id/mileage` | `{mileage}` | `200` updated car, overdue flags refreshed | `400` lower than last entry | Member |
-| R4, R5, R8, R23 | GET | `/cars/:id/upcoming-maintenance` | | `200` tasks sorted soonest-due first, or unsupported-car message | `404` car not found | Member |
+| R4, R5, R8, R23 | GET | `/cars/:id/upcoming-maintenance` | | `200` `{data:{car_id,items:[{maintenance_id,service_name,due_date,due_mileage,status}]}}`; `due_date` and `due_mileage` are nullable when that due basis is unavailable; empty schedules return `items:[]` | `404` `{error:{code:"CAR_NOT_FOUND",message:"The requested vehicle was not found."}}` | Member |
 | R6, R7 | GET | `/maintenance-tasks/:id` | | `200` `{task_name, explanation}` plus general-guidance notice | `404` | Member |
 | R9, R10, R11, R12, R32, R33, R34 | POST | `/cars/:id/completions` | `{schedule_id, completed_date, completed_mileage}` | `201` completion saved; car mileage advances if the completion's mileage is higher; next-due recalculates | `400` future date, `400` mileage lower than car's current reading for a same-day entry | Member |
 | R18, R19 | GET | `/cars/:id/completions` | | `200` history newest first, or "No maintenance recorded yet." | `404` | Member |
@@ -178,6 +178,14 @@ erDiagram
 *Common status codes: `200` OK · `201` Created · `400` bad input · `401` not logged in · `403` not allowed · `404` not found · `409` conflict (e.g. duplicate).*
 
 R22 (sending the reminder email itself) isn't its own endpoint — it's a system action triggered when a mileage update crosses a due threshold. R13 is covered cross-cutting: every `Member` row above only ever operates on the signed-in driver's own data.
+
+**Week 8 demo contract for `GET /cars/:id/upcoming-maintenance` (Q8–Q10 project-authorized December 9, 2026; Q11–Q12 project-authorized in this session; no individual owner approval is claimed):**
+
+- `200 OK` success shape: `{ "data": { "car_id": "<requested Car.id UUID>", "items": [{ "maintenance_id": "<MaintenanceSchedule.id UUID>", "service_name": "<MaintenanceSchedule.task_name>", "due_date": null, "due_mileage": 50000, "status": "upcoming" }] } }`. `due_date` is a `YYYY-MM-DD` string only when a reliable calendar due date exists; otherwise it is `null`. For mileage-based items without a reliable date baseline, keep `due_date: null` and return `due_mileage` whenever available. Do not invent dates or assume annual mileage. The `DEMO-*` labels in the supplied decision are fixture labels, not entity IDs.
+- `200 OK` supported but empty shape: `{ "data": { "car_id": "<requested Car.id UUID>", "items": [] } }`.
+- `404 Not Found` unsupported-car shape: `{ "error": { "code": "CAR_NOT_FOUND", "message": "The requested vehicle was not found." } }`. When the saved car exists but has no supported schedule, the screen maps this response to R8's exact user-facing message. Q10's separate empty state is not an error.
+- Match the requested `Car.id` exactly and never read another car's rows. For each matching schedule, filter completions by both `car_id` and `schedule_id`; omit completed occurrences but calculate the next service from the most recent matching completion under Q1. Sort by due date, using due mileage when applicable. Preserve API `status: "upcoming"` exactly; the Q12 UI maps that value to "Scheduled" without a due-soon threshold.
+- `due_mileage` is computed from the car's fixed `initial_mileage` or the most recent matching completion mileage plus `interval_miles`. The Toyota fixture has no reliable calendar date calculation because `MaintenanceSchedule` has no date interval and `Car` has no date baseline, so its `due_date` is `null`; its `due_mileage` remains available.
 
 ---
 
