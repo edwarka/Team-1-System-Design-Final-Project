@@ -15,20 +15,29 @@ const APP_ID = 'vehicle-maintenance-tracker';
 
 // Read an entity's rows: saved changes first, otherwise the sample JSON file.
 async function loadEntity(entity) {
-  try {
-    const saved = localStorage.getItem(`${APP_ID}:${entity}`);
-    if (saved) {
-      return JSON.parse(saved);
+  const saved = localStorage.getItem(`${APP_ID}:${entity}`);
+  if (saved !== null) {
+    let rows;
+    try {
+      rows = JSON.parse(saved);
+    } catch (error) {
+      throw new Error(`Saved ${entity} data is not valid JSON: ${error.message}`);
     }
-  } catch (error) {
-    // Storage unavailable or corrupted: fall back to the sample data.
+    if (!Array.isArray(rows)) {
+      throw new Error(`Saved ${entity} data must be an array.`);
+    }
+    return rows;
   }
 
   const response = await fetch(`data/${entity}.json`);
   if (!response.ok) {
     throw new Error(`Could not load data/${entity}.json`);
   }
-  return response.json();
+  const rows = await response.json();
+  if (!Array.isArray(rows)) {
+    throw new Error(`Seed data/${entity}.json must contain an array.`);
+  }
+  return rows;
 }
 
 // Save an entity's rows to the browser.
@@ -58,6 +67,52 @@ export async function createItem(fields) {
   items.push(item);
   saveEntity('items', items);
   return item;
+}
+
+// Development-only T1 inspection; call explicitly, never as part of normal app startup.
+// The console output intentionally excludes the Driver's phone, email and password_hash.
+export async function getDemoFixture() {
+  const [drivers, cars, maintenanceSchedules, maintenanceCompletions] = await Promise.all([
+    loadEntity('drivers'),
+    loadEntity('cars'),
+    loadEntity('maintenance-schedules'),
+    loadEntity('maintenance-completions'),
+  ]);
+  const driver = drivers.find((row) => row.id === '00000000-0000-4000-8000-000000000001');
+  if (!driver) {
+    throw new Error('The T1 sample Driver is missing.');
+  }
+
+  const car = cars.find((row) => row.driver_id === driver.id);
+  if (!car) {
+    throw new Error('The T1 sample Car is missing.');
+  }
+
+  const supportedSchedule = maintenanceSchedules.filter((row) => (
+    row.make === car.make && row.model === car.model && row.year === car.year
+  ));
+  if (supportedSchedule.length === 0) {
+    throw new Error('The T1 sample Car has no supported maintenance schedule.');
+  }
+
+  const carCompletions = maintenanceCompletions.filter((row) => row.car_id === car.id);
+  console.info('Loaded fictional T1 demo data.', {
+    driver: {
+      id: driver.id,
+      reminders_enabled: driver.reminders_enabled,
+      created_at: driver.created_at,
+    },
+    car,
+    maintenance_schedules: supportedSchedule,
+    maintenance_completions: carCompletions,
+  });
+
+  return {
+    driver,
+    car,
+    maintenanceSchedules: supportedSchedule,
+    maintenanceCompletions: carCompletions,
+  };
 }
 
 // Clear all saved changes and go back to the sample data.

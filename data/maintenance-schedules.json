@@ -1,0 +1,47 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2020,
+    "task_name": "Oil change",
+    "explanation": "Replace the engine oil and filter. Clean oil helps lubricate the engine and limit wear.",
+    "interval_miles": 10000
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2020,
+    "task_name": "Tire rotation",
+    "explanation": "Move tires to different positions. This helps the tires wear more evenly.",
+    "interval_miles": 5000
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000005",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2020,
+    "task_name": "Fluid level check",
+    "explanation": "Check and adjust the vehicle's fluid levels. This helps identify low fluid levels.",
+    "interval_miles": 5000
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000006",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2020,
+    "task_name": "Brake inspection",
+    "explanation": "Look at the brake parts for visible wear. This helps identify parts that may need attention.",
+    "interval_miles": 5000
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000007",
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2020,
+    "task_name": "Wiper inspection",
+    "explanation": "Check the wiper blades for wear. Worn blades may not clear the windshield well.",
+    "interval_miles": 5000
+  }
+]

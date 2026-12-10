@@ -19,9 +19,9 @@ One row per task, P1 first, following the Plan's build order. Each task should t
 
 | ID | Task | Priority | Traces to (R# / ADR) | Depends on | Done when | Status |
 |---|---|---|---|---|---|---|
-| T0 | Scaffold the app using the collection-template starter named in ADR-00. | P1 | ADR-00 | — | The starter template's sample pages open in the browser and the project runs from the repository root. | In progress |
-| T1 | Create the shared simulated data service using JSON seed data and browser storage. | P1 | R1, R4–R13, R24–R28 / ADR-00, ADR-03 | T0 | The data service loads the sample sanitized driver, linked car, supported maintenance schedule and an empty completion list; the browser console does not show phone or password hash data. | Not started |
-| T2 | Add simulated account creation with phone number and password validation. | P1 | R24, R27, R28 / ADR-05 | T1 | Signing up with a valid 10-digit phone number and an 8-character password creates a new account; invalid inputs show the specified error messages on the sign-up screen. | Not started |
+| T0 | Scaffold the app using the collection-template starter named in ADR-00. | P1 | ADR-00 | — | The starter template's sample pages open in the browser and the project runs from the repository root. | Done |
+| T1 | Create the shared simulated data service using JSON seed data and browser storage. | P1 | R1, R4–R13, R24–R28 / ADR-00, ADR-03 | T0 | The data service loads the sample sanitized driver, linked car, supported maintenance schedule and an empty completion list; the browser console does not show phone or password hash data. | Done |
+| T2 | Add simulated account creation with phone number and password validation. | P1 | R24, R27, R28 / ADR-05 | T1 | Signing up with a valid 10-digit phone number and an 8-character password creates a new account; invalid inputs show the specified error messages on the sign-up screen. | Blocked (Q6, Q7) |
 | T3 | Add simulated sign-in and driver-specific data access. | P1 | R13, R25, R26 / ADR-05 | T2 | Signing in with the correct demo credentials opens the driver's account, while an incorrect password shows the specified error and does not display another driver's car. | Not started |
 | T4 | Build the car setup form with the four required fields. | P1 | R1, R2, R3 / ADR-00, Screen 4 | T3 | Entering Honda, Civic, 2015 and 60,000 saves the car; leaving mileage blank displays "Please enter your car's mileage." | Not started |
 | T5 | Implement the supported-vehicle maintenance schedule and Q1 calculation rules. | P1 | R4, R5, R8, R10 / ADR-03 | T1 | A supported sample car displays its maintenance tasks in soonest-due order with due mileage or date, while an unsupported car displays the exact R8 message. | Not started |
@@ -39,9 +39,11 @@ One row per task, P1 first, following the Plan's build order. Each task should t
 | T17 | Implement simulated reminder delivery and notification logging. | P3 | R22 / Screen 10 | T12, T16 | Updating mileage past a task's due threshold with reminders enabled creates a visible notification-log entry naming the task instead of sending a real email. | Not started |
 | T18 | Run the final acceptance checks against the Specification. | P1 | R1–R15, R24–R28, R32–R34 / ADR-00, ADR-03, ADR-05, ADR-06 | T2–T11 | All P1 acceptance tests pass, and the results are recorded against the relevant requirement IDs. | Not started |
 
-**Status:** Not started · In progress · Done · Blocked (Q#)
+**Status:** Not started · In progress · Done · Blocked (Q#...)
 
-**T0 setup note (December 9, 2026):** The collection-template files are scaffolded at the repository root. The root app was served with Node.js because Python is unavailable; the Home, Collection, item-detail and About sample pages rendered in the browser. The starter uses CDN dependencies, so no package installation was required. Teammate verification is still outstanding.
+**T0 setup note (December 9, 2026):** The collection-template starter was committed as `608edf3` and is published at the URL in Section 4. The live Home, Collection, item-detail and About pages rendered; the Collection page loaded 10 sample records. The starter uses CDN dependencies, so no package installation was required.
+
+**T1 completion note (December 9, 2026):** Its local Done when check passed, and Michal Broniek verified the work on 2026-12-09. T1 is Done. T2 is blocked by Q6 (new-account Driver defaults) and Q7 (sign-up/session-failure recovery); no unapproved behavior is assumed.
 
 **Note:** T14 and T17 use fabricated data and simulated behavior only, pending approval of the simulation boundaries. No real SMS or email provider is called during the course build. 
 
@@ -173,16 +175,18 @@ The following items still require attention before final approval:
 | T5: The documents identify supported vehicles by make/model/year but do not say whether matching is case-sensitive or ignores surrounding spaces. ASSUMPTION: Trim make/model and match them without case sensitivity; compare year exactly. Impact: A driver's capitalization or accidental surrounding spaces could otherwise change whether the car is supported. | docs/data-api-design.md Section 1, MaintenanceSchedule; docs/specification.md Section 4, R8 |  |  |
 | T7: MaintenanceSchedule provides one `explanation` field, while the task detail screen must explain both what maintenance is and why it matters; the documents do not define separate copy or fields for those parts. ASSUMPTION: Write the single explanation as two plain-language sentences and display the first as what the task is and the second as why it matters. Impact: Task detail copy and display structure are affected; no entity fields are added. | docs/data-api-design.md Section 1, MaintenanceSchedule; docs/plan.md Section 3, Screen 5; docs/style-guide.md Section 4, Maintenance task detail |  |  |
 | T2: ADR-08 describes what to do if account creation succeeds but session creation fails, but the exact error message to show is still pending. ASSUMPTION: Explain that the account was created but sign-in failed, and provide a link to the sign-in screen. Impact: Drivers need a clear recovery path without creating the account again. | docs/plan.md Section 3, Proposed session and navigation flow; docs/data-api-design.md Section 4, POST /drivers and POST /sessions |  |  |
-| T1/T2: The R24 sign-up acceptance test uses phone 555-201-4477, but reusing that documented credential for the required T1 sample Driver makes the sign-up test hit R37's duplicate-phone outcome instead of creating an account. No separate sample/demo credential is specified. ASSUMPTION: Give the seeded sample Driver a separate fabricated phone/password pair so R24's exact sign-up test remains available. Impact: The T1 demo sign-in and R24/T18 account-creation acceptance paths need distinct credentials. | docs/specification.md Section 4, R24 and R37; docs/data-api-design.md Section 0, Proposed simulated behaviors; docs/tasks.md Section 1, T1–T3 |  |  |
+| T1/T2: The R24 sign-up acceptance test uses phone 555-201-4477, so the T1 sample Driver needs a separate fabricated phone/password pair to avoid the R37 duplicate-phone outcome. | docs/specification.md Section 4, R24 and R37; docs/specification.md Section 5, Q5; docs/data-api-design.md Section 0 | true | Fixed — Q5 fixture uses 202-555-0101 and a separate fictional demo password. |
 ---
 
 ## 4. Build Notes (Week 8)
 
 *What the final test build simulated or left out. Together with the documents, this is the handoff to System Implementation.*
 
-- **Live URL:** *(The app's GitHub Pages address.)*
-- **Simulated:** *(Each simulated requirement ID and how it's simulated, e.g. "R1: a 'log in as…' picker instead of real login.")*
-- **Not built:** *(Each task you didn't build, with its priority — P2 or P3 only — or "None.")*
+- **Live URL:** https://edwarka.github.io/Team-1-System-Design-Final-Project/
+- **Simulated:** T0 starter demo: sample items load from JSON and example changes can be stored in browser `localStorage` (not a Vehicle Maintenance Tracker requirement). T1 supplies a fictional JSON fixture with browser `localStorage` overrides for Driver, Car, MaintenanceSchedule and MaintenanceCompletion data; this is seed data only, not the R1/R4–R13 or R24–R28 workflows. Sign-up/sign-in are not implemented. Michal Broniek approved the P1 simulated-auth boundary on 2026-12-09; no real authentication, database, SMS or email provider is connected.
+- **Not built:** T2 is blocked by Q6/Q7. P2 T12–T15 and P3 T16–T17 have not started; the remaining P1 tasks are not marked Done.
+- **Acceptance checks:** T0's published sample routes (Home, Collection, item detail, About) rendered; Collection showed 10 sample records. T1 local check (December 9, 2026): JavaScript syntax, seed JSON parsing, UUID/entity-field/linkage/hash checks, and `git diff --check` passed. Manual browser fixture inspection returned one linked 2020 Corolla at 45,000 miles, five schedule rows at 5,000/10,000-mile intervals, and zero completions; console diagnostic output contained no phone, email or password hash, and the page had no JavaScript errors. Browser checks also confirmed localStorage overrides are read and malformed saved JSON is reported. Michal Broniek verified T1 on 2026-12-09.
+- **Known issues:** T2 cannot start until Q6 and Q7 are answered. Approval for P2 password-reset and P3 reminder simulations remains outstanding. The live URL still serves the T0 starter; T1 has not been deployed. The Toyota schedule is model-year source-based, not VIN-specific.
 
 ---
 

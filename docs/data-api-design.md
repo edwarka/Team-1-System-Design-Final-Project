@@ -18,7 +18,7 @@ This document turns the Spec's nouns into data and its user actions into endpoin
 
 **Build option:** Simulated backend for the course build (JSON seed data and browser storage, per ADR-00). Designing for the real database above so the simulation can be swapped out later without changing entity names, fields, or endpoints.
 
-**Proposed simulated behaviors** (matches ADR-05 and ADR-00 in `plan.md`, pending Michal's confirmation): sign-up, sign-in, and password reset use fabricated identities and designated demo credentials, clearly labeled as simulated. The reset code is shown on screen instead of actually texted. Reminder emails are written to a visible in-app notification log instead of actually sent. No real SMS or email provider is called during the course build.
+**Week 8 simulated behaviors:** Michal Broniek approved the P1 simulated-auth boundary and T1 fixture on 2026-12-09. Sign-up and sign-in use fabricated identities and browser-only storage, clearly labeled as simulated. The T1 fixture and its limitations are recorded in Spec Q5. Passwords are stored only as `password_hash`; the demo fixture uses PBKDF2-HMAC-SHA-256 with 100,000 iterations and a fixed, non-secret salt. P2 password reset and P3 reminder simulations remain subject to team approval. The reset code would be shown on screen instead of actually texted, and reminder emails would be written to a visible in-app notification log instead of actually sent. No real authentication, SMS, or email provider is connected.
 
 **We store:** A driver's account (phone number, password), their one car (make, model, year, mileage), the maintenance schedule for supported vehicles, every completed maintenance task with its date and mileage, and short-lived password reset codes.
 
@@ -44,6 +44,8 @@ This document turns the Spec's nouns into data and its user actions into endpoin
 | email | string | | No | R20, R21, R22 |
 | reminders_enabled | boolean | | Yes | R20 |
 | created_at | timestamp | | Yes | |
+
+For the T1 seed, `id` is a fixed valid UUID; the human-readable label `DEMO-DRIVER-001`, the supplied name, and the proposed account-type/status labels are not Driver fields. The demo phone, email, password-hash representation, `reminders_enabled`, and `created_at` assumptions are documented in Spec Q5. The seeded account is fictional and must never be treated as production authentication.
 
 **Entity: Car**
 
@@ -76,6 +78,10 @@ Reference data, not driver input; seeded for a limited, curated list of vehicles
 | task_name | string | | Yes | R6 |
 | explanation | text | | Yes | R6, R7, Constitution 1 |
 | interval_miles | integer | | Yes | R4, R10, R17 (Q1) |
+
+**T1 Toyota Corolla fixture source (reference notes, not entity fields):** Toyota, *2020 Corolla Warranty & Maintenance Guide*, "Maintenance Log," printed p. 38, [official PDF](https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-20Corolla/pdf/T-MMS-20Corolla.pdf). The 5,000-mile/6-month column lists tire rotation, tire inspection, fluid-level inspection, wiper-blade inspection, and visual inspection of brake linings/drums and pads/discs. The 10,000-mile/12-month column lists engine oil and oil filter replacement, tire rotation, and the corresponding inspections. The fixture uses mileage intervals only; the guide's time intervals are not represented in `MaintenanceSchedule`, whose documented fields have no date interval. The source is model-year specific, not VIN-specific; exact trim/engine applicability has not been independently verified.
+
+The T1 fixture uses only the existing `MaintenanceSchedule` fields. Its schedule rows and plain-language explanations are listed in Spec Q5; no citation or vehicle-identity fields are added to the entity. The 45,000-mile `Car.initial_mileage` is the Q1 baseline because T1 includes no maintenance completions.
 
 **Entity: MaintenanceCompletion**
 
