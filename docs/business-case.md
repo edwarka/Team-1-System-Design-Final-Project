@@ -11,6 +11,8 @@
 > **Scope:** Week 8 demonstration build.
 > **Personal sign-off:** No individual sponsor signature or meeting attendance is claimed.
 >
+> **Architecture Lead approval:** Approved by DeLorean Wiggins for the portfolio on December 16, 2026.
+>
 > **Filled-in Example:** `docs/examples/business-case-example.md`
 
 The Business Case answers one question: *should we do this at all?* Keep it to about one page — detailed requirements belong in the Spec.
