@@ -11,6 +11,8 @@
 **Scope:** Week 8 demonstration build.
 **Personal sign-off:** No individual signature or meeting attendance is claimed.
 
+**Product Owner approval:** Approved by Michal Broniek for the portfolio on December 15, 2026.
+
 **Project-level Week 8 demo authorization:** Granted 2026-12-09 local / 2026-12-10 UTC. This authorizes documented demo decisions only and is not an individual owner approval or task sign-off.
 
 **Filled-in Example:** `docs/examples/tasks-example.md`

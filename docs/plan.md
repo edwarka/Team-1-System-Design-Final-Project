@@ -11,6 +11,8 @@
 > **Architecture Lead approval:** Approved by DeLorean Wiggins for the portfolio on December 15, 2026.\
 > **Scope:** Design only. Human acceptance and teammate verification are tracked separately in Tasks.
 >
+> **Product Owner approval:** Approved by Michal Broniek for the portfolio on December 15, 2026.
+>
 > **Version:** 0.16 — December 15, 2026 (updated cross-references and build status)\
 > **Status:** Updated for the Week 8 final build after the Week 7 re-run. Project-level authorization approved the documented demo decisions on 2026-12-09 local / 2026-12-10 UTC. Q16, Q18 and Q19 are resolved; Q17 is resolved by existing Specification text.
 > **Done when:** every item in the SVC Self-Check is true.  
