@@ -7,8 +7,11 @@
 > **Authorization:** Project-level authorization.
 > **Date:** 2026-12-09 local / 2026-12-10 UTC.
 > **Scope:** Week 8 demonstration build.
-> **Personal sign-off:** No individual signature or meeting attendance is claimed.
-> **Version:** 0.15 review draft — December 3, 2026  
+>
+> **Architecture Lead approval:** Approved by DeLorean Wiggins for the portfolio on December 15, 2026.\
+> **Scope:** Design only. Human acceptance and teammate verification are tracked separately in Tasks.
+>
+> **Version:** 0.16 — December 15, 2026 (updated cross-references and build status)\
 > **Status:** Updated for the Week 8 final build after the Week 7 re-run. Project-level authorization approved the documented demo decisions on 2026-12-09 local / 2026-12-10 UTC. Q16, Q18 and Q19 are resolved; Q17 is resolved by existing Specification text.
 > **Done when:** every item in the SVC Self-Check is true.  
 > **Filled-in Example:** `docs/examples/plan-example.md`
@@ -36,7 +39,7 @@ These are architecture proposals for team review unless a source decision is exp
 
 **Data handoff:** use the existing `Driver`, `Car`, `MaintenanceSchedule`, `MaintenanceCompletion` and `PasswordReset` names and fields from Data & API Design. Capture `Car.initial_mileage` from setup mileage without adding a fifth field (R2). Due values are calculated, not stored as a second source of truth. `data.js` is the boundary between screens and the simulation. Implement documented methods and paths only; Q16, Q18 and Q19 are resolved project-authorized demo contracts.
 
-**P1 cross-check for the final build.** The task IDs below already exist in [Tasks §1](tasks.md). R36–R39 were added by Spec PR #9 and are included in Tasks §1–2 and T18. T18 is the human acceptance check for every P1 ID.
+**P1 cross-check for the final build.** Spec PR #9 added R36–R39. [Tasks §2](tasks.md) maps each requirement to the implementation tasks. T18 lists all 27 P1 requirements for human acceptance.
 
 | P1 Req IDs | Data & API entity / operation | Plan connection | Build / acceptance task(s) |
 |---|---|---|---|
@@ -52,12 +55,12 @@ These are architecture proposals for team review unless a source decision is exp
 | R38 | `POST /sessions`, then `GET /cars/me`; only a no-car `404` means setup | ADR-08; screens 3 → 4 for a new or returning driver without a car | T2, T3, T4, T18 |
 | R39 | `Car.year`; validate at setup and before a `POST /cars` save | Screen 4: accept whole years from 1990 through next year, inclusive | T4, T18 |
 
-**Follow-ups for the final build**
+**Cross-document checks**
 
-- **Kaleb Edwards:** R35 (due soon) is P2. Run T18 after the P1 work and before optional tasks, regardless of where it appears in the list. T15 uses part 10; reminder tasks T16/T17 use parts 11/12. The R36–R39 mappings are now in Tasks §§1–2 and T18.
+- **Task references:** T15 measures the upcoming list (part 10). T16 covers reminder preferences (part 11) and T17 covers reminder delivery (part 12). The task list still labels both reminder tasks as Screen 10. R35 stays P2. The P1 list uses the Q12 label “Scheduled” without a due-soon threshold.
 - **Nasif Rahman:** R5 permits a date, mileage, or both; the current schedule has only `interval_miles`. Use mileage for a documented mileage interval. Do not invent dates, service intervals or manufacturer citations. Q15 now defines make/model matching for the demo. Calendar due dates remain null when no reliable interval and baseline are documented.
 - **Nasif Rahman, with Kaleb Edwards:** The merged Spec settles historical lower-mileage behavior (Q4, R33), same-date ordering (R10), and device-local “today” (Spec §3; Q17 was resolved from this existing text). Data & API §1 has been aligned with those rules. Project authorization resolved Q16 (`409` duplicate-car contract), Q18 (`201` completion result), and Q19 (retained-input storage-failure copy) on 2026-12-09.
-- **Week 8 project-level authorization (2026-12-09 local / 2026-12-10 UTC):** Q5–Q15 and ADR-09's single-writer persistence boundary are approved for the demo. This does not claim individual owner approval, implementation completion, or task acceptance. P2 reset-code and P3 reminder-log simulations are approved for demo scope but remain unimplemented until all P1 work is Done.
+- **Week 8 project-level authorization (2026-12-09 local / 2026-12-10 UTC):** Q5–Q15 and ADR-09's single-writer persistence boundary are approved for the demo. This does not claim individual owner approval, implementation completion, or task acceptance. The P2 demo displays reset codes on screen. The P3 demo writes reminders to an in-app log. [Tasks §4](tasks.md) records the implementation evidence and remaining human checks.
 - **Task-detail presentation:** display the existing `explanation` field as one passage covering *what the task is* and *why it matters*, then show the separate R7 notice. This behavior was approved for the demo by project-level authorization on 2026-12-09 local / 2026-12-10 UTC; do not split sentences in code or add API fields.
 
 **What the Week 7 re-run established:** [Tasks §3](tasks.md) records 21 original gaps as **Fixed**, 20 as **Not fixed**, and six newly logged gaps without a result. Sign-up/session sequencing, routing, atomic saves and isolation between cars are marked Fixed in the re-run. Choosing the T1 demo identity and reporting missing seed data are separate rows that did not pass. Q5 now defines the designated fictional T1 account separately from the R24 test. Reserve R24’s phone number (including equivalent formats under R28) for creating an account in a clean test dataset. Do not silently select the first driver or reuse an existing account to make a sign-up check pass.
@@ -96,7 +99,7 @@ Screen/part numbers are stable identifiers for cross-document references; follow
 2. On a successful `POST /sessions`, keep its documented `{token, driver_id}` under the app-specific `sessionStorage` key `team1-vmt-session-v1`; no password or hash belongs in this entry. Validate the shape and that the driver exists before any owned-data operation. A missing or invalid entry shows `#/sign-in` and no driver data. Use the browser page-session lifetime with no additional demo timeout; reload can retain the session and tab closure ends it. Explicit sign-out removes only this app's session entry, clears displayed/derived driver data and returns to `#/sign-in`, preserving saved cars/history. This is a local simulation behavior, not a new API endpoint. Nasif still specifies token generation/validation; no real session security is claimed. Browser session restore and copied tabs are not a guaranteed logout boundary.
 3. For R38, after sign-up or returning sign-in, call existing `GET /cars/me`: an owned car (`200`) leads to `#/car`; confirmed no car (`404`) leads to `#/car/setup`. Other failures remain errors and must not be treated as an empty account. After successful `POST /cars`, go to `#/car` and load the existing upcoming-maintenance operation. A protected route with no valid session returns to sign-in; it never loads another driver's fixture. A missing task does not fabricate a task or completion. Use the existing Style Guide loading copy. Kaleb reviews missing/empty-state wording; Nasif defines error and result shapes.
 
-**Approved course-demo save boundary (ADR-09; project-level authorization on 2026-12-09 local / 2026-12-10 UTC; implementation and individual document approvals remain outstanding):**
+**Approved course-demo save boundary (ADR-09; project-level authorization on 2026-12-09 local / 2026-12-10 UTC; the authorization covered the demo only):**
 
 Use `localStorage` key `team1-vmt-data-v1` for one JSON object with arrays named `Driver`, `Car`, `MaintenanceSchedule`, `MaintenanceCompletion` and `PasswordReset`; their records retain Nasif's entity fields. These collection/key names are a proposed storage wrapper, not new entity fields or endpoints. Keep session state separate under ADR-08. Load and validate the stored snapshot before use. Seed only when the app's data key is absent and agreed fixtures are available; never overwrite malformed or unreadable saved data with defaults. Report the failure and let the team resolve the stored data or reset intentionally.
 
@@ -106,7 +109,7 @@ This project-authorized boundary covers one active writing tab during the course
 
 **Build phase rules:** the course Build & Test guide Part A governs the Week 6 validation and Week 7 re-run. The whole team observes live, starts at T0, uses P1 tasks only in ignored `validation/`, and logs questions, assumptions and document mismatches. Unfinished tasks are allowed. Testing is not required in Part A; do not treat unperformed T11/T18 checks as failed acceptance tests or change task statuses. In Week 7, owners fix and version their documents, obtain dated re-approval, then start a fresh session with a clean `validation/` folder to see whether the same gaps recur. Mark a re-run result only after observing it. This does not waive R14/R15 or Week 8 human acceptance checks.
 
-**Week 8 final-build sequence:** T0–T1 scaffold the course starter and simulated data service. T2–T4 implement account creation, sign-in, routing and car setup (including R37–R39). T5–T7 connect the schedule, R36 note and task explanation to finish S1. T8–T10 implement completions, the mileage/due updates and reload feedback to finish S2. People check responsive layouts, labels and keyboard use at T11 and perform the Spec’s acceptance checks for all 27 P1 requirements at T18. Only after P1 passes may the team start P2 (T12–T15), then P3 (T16–T17).
+**Planned Week 8 build order:** T0–T1 scaffold the course starter and simulated data service. T2–T4 implement account creation, sign-in, routing and car setup (including R37–R39). T5–T7 connect the schedule, R36 note and task explanation to finish S1. T8–T10 implement completions, the mileage/due updates and reload feedback to finish S2. People check responsive layouts, labels and keyboard use at T11 and perform the Spec’s acceptance checks for all 27 P1 requirements at T18. Only after P1 passes may the team start P2 (T12–T15), then P3 (T16–T17).
 
 **Changes from prototype feedback:**
 
@@ -119,19 +122,21 @@ This project-authorized boundary covers one active writing tab during the course
 
 E7–E10 came from a tester's solo, self-reported feedback shared by DeLorean; they are not a watched session or completed acceptance tests. E11 was reported by Michal. Earlier source inspection of the throwaway prototype found a moving due threshold when current mileage changed; Q1's fixed initial mileage addresses that design issue. The prototype itself remains disposable and is not copied into the app.
 
-**Review cases for the later build, not executed tests:**
+**Review cases and expected results**
+
+[Tasks §4](tasks.md) records which checks were run. These examples describe the expected outcomes.
 
 - With an explicitly fabricated 5,000-mile interval, setup at 60,000 gives a due point of 65,000. Raising current mileage to 66,000 must leave that due point at 65,000.
 - A valid completion today at 60,500 on a car showing 60,000 saves both history and current mileage; reload retains both and R32 reports the next due point (R9, R10, R32, R34).
 - With a newer completion already present, adding an older, lower-mileage service adds history but neither lowers the odometer nor changes the newer service's due baseline (R10, R33, R34; for two completions on the same date, use the higher completed mileage per R10).
 - A future date or a lower reading entered for today leaves history and both mileage fields unchanged and shows the specified error, with no saved confirmation (R11, R12, R32).
-- With two agreed fabricated drivers/cars sharing a schedule, a completion belonging to car B must not alter car A's due result. Switching drivers must clear the old view, and fixture console output must not run in an active session (R13). This is a future verification case, not a recorded pass.
+- With two agreed fabricated drivers/cars sharing a schedule, a completion belonging to car B must not alter car A's due result. Switching drivers must clear the old view, and fixture console output must not run in an active session (R13). Record the observed result separately for each car.
 - **R36 / T5–T6:** On a newly added car, check each task for the exact baseline note. Complete one task; only its note disappears.
 - **R37–R38 / T2–T4:** Start with R24’s phone unused. A new driver lands in setup; signing out before saving a car and signing back in returns to setup. After saving a car, try registering the same phone again. Expect the R37 message, one account and the original car.
 - **R39 / T4:** Derive the upper limit as the current calendar year plus one. In 2026, accept 1990 and 2027; reject 1989 and 2028 with “Please enter a year between 1990 and 2027.” and no saved car. Keep the example year out of the implementation.
 - **Partial sign-up / T2:** In the demo, exercise a successful account creation followed by a session failure. Check for one account, no active session, and a working Sign in link that does not repeat registration.
 
-The sample interval above is a test fixture, not a verified recommendation. Nasif and Michal still select and cite the real schedule seed data.
+The 5,000-mile example above uses an invented interval for testing. [Specification Q5](specification.md) and [Data & API Design §1](data-api-design.md) identify the fictional 2020 Toyota Corolla LE at 45,000 miles and cite the Toyota maintenance guide used for its schedule.
 
 ## 4. Risks & Assumptions
 
@@ -156,4 +161,4 @@ These ratings are proposals. The concrete review items in Section 2 are current 
 - [X] **Valuable** — every ADR and screen has a requirement ID; every “Why this one” names a real trade-off.
 - [X] **Complete** — ADR-00 names the full stack, starter skill and database; every P1 requirement is covered by a screen or part; P1 comes first, one scenario end to end at a time; every risk has a mitigation; the team has approved it before Tasks are written.
 
-**Review status:** The Plan maps all 27 P1 requirements in the merged Spec: R1–R15, R24–R28, R32–R34 and R36–R39. R35 remains P2. Project-level authorization resolved ADR-09 and Q16/Q18/Q19 on 2026-12-09 local / 2026-12-10 UTC. This Plan is approved for the Week 8 demonstration build; no named personal signature or meeting attendance is claimed. Human acceptance and teammate verification remain separate from document approval.
+**Review status:** The Plan maps all 27 P1 requirements in the merged Spec: R1–R15, R24–R28, R32–R34 and R36–R39. R35 remains P2. Project-level authorization resolved ADR-09 and Q16/Q18/Q19 on 2026-12-09 local / 2026-12-10 UTC. The Week 8 authorization covered the demo. DeLorean Wiggins approved the Plan for the portfolio on December 15, 2026. Human acceptance and teammate verification remain separate from document approval.
