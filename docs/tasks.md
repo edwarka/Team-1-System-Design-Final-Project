@@ -9,9 +9,11 @@
 **Authorization:** Project-level authorization.
 **Date:** 2026-12-09 local / 2026-12-10 UTC.
 **Scope:** Week 8 demonstration build.
-**Personal sign-off:** No individual signature or meeting attendance is claimed.
+**Demo scope:** The Week 8 authorization covers the demo only. Individual portfolio approvals follow.
 
 **Product Owner approval:** Approved by Michal Broniek for the portfolio on December 15, 2026.
+
+**Architecture Lead approval:** Approved by DeLorean Wiggins for the portfolio on December 16, 2026. This approval covers the task list and its mapping to the Plan. Human acceptance and teammate verification are recorded separately in Section 4.
 
 **Project-level Week 8 demo authorization:** Granted 2026-12-09 local / 2026-12-10 UTC. This authorizes documented demo decisions only and is not an individual owner approval or task sign-off.
 

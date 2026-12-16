@@ -9,9 +9,11 @@
 **Authorization:** Project-level authorization.
 **Date:** 2026-12-09 local / 2026-12-10 UTC.
 **Scope:** Week 8 demonstration build.
-**Personal sign-off:** No individual signature or meeting attendance is claimed.
+**Demo scope:** The Week 8 authorization covers the demo only. Individual portfolio approvals follow.
 
 **Product Owner approval:** Approved by Michal Broniek for the portfolio on December 15, 2026.
+
+**Architecture Lead approval:** Approved by DeLorean Wiggins for the portfolio on December 16, 2026. This approval covers the Style Guide design.
 
 ## 1. Brand & Voice
 
@@ -72,17 +74,17 @@ For now, we'll just use the project name. If a logo is made later, it shouldn't 
 
 The app will mainly use blue, white and light grey. Blue will be used for buttons and links, while white backgrounds and dark text will keep the information easy to read.
 
-The contrast ratios below are calculated against the backgrounds shown. They still need to be checked with the WebAIM Contrast Checker before the style guide is approved.
+The [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) confirmed the following ratios on December 16, 2026. The colours are unchanged.
 
 | Name | Hex | Use | Contrast vs. background |
 |---|---|---|---|
 | Primary | `#1D4ED8` | Main buttons and links | 6.4:1 vs. `#F8FAFC` |
-| Text | `#1F2937` | Headings, labels and body text | 14.3:1 vs. `#F8FAFC` |
+| Text | `#1F2937` | Headings, labels and body text | 14.02:1 vs. `#F8FAFC` |
 | Background | `#F8FAFC` | Main page background | N/A |
-| Error | `#B91C1C` | Error messages | 6.4:1 vs. `#F8FAFC` |
-| Border | `#64748B` | Form fields and button borders | 4.5:1 vs. `#F8FAFC` |
-| Primary hover | `#1E40AF` | Primary buttons when hovered over | 7.8:1 vs. `#F8FAFC` |
-| Secondary hover | `#EFF6FF` | Secondary buttons when hovered over | 6.16:1 blue text vs. this hover background |
+| Error | `#B91C1C` | Error messages | 6.18:1 vs. `#F8FAFC` |
+| Border | `#64748B` | Form fields and button borders | 4.54:1 vs. `#F8FAFC` |
+| Primary hover | `#1E40AF` | Primary buttons when hovered over | 8.33:1 vs. `#F8FAFC` |
+| Secondary hover | `#EFF6FF` | Secondary buttons when hovered over | 6.15:1 blue text vs. this hover background |
 
 ### Color rules
 
@@ -239,6 +241,8 @@ The app should meet WCAG 2.2 AA requirements.
 - [X] All colour combinations have been independently checked with the WebAIM Contrast Checker.
 - [x] Components include hover, focus, disabled and error states.
 - [X] The named Delivery Lead, Product Owner and Architecture Lead have individually approved the guide.
-- [X] The project-level authorization date and scope have been recorded; no individual approval is claimed.
+- [X] The Week 8 demo authorization date and scope are recorded separately from individual portfolio approvals.
 
-**Approval status:** Approved for Week 8 demo under project-level authorization. Named personal signatures and an independently performed WebAIM contrast review remain outstanding.
+**Contrast verification (December 16, 2026).** All 15 foreground and background pairs tested in WebAIM passed AA for normal text and interface components. White text on the primary button measured 6.7:1 and on hover 8.72:1. The blue focus outline measured 6.4:1 against the page and 6.7:1 against white. These results cover colour contrast only.
+
+**Portfolio approvals.** The dated entries at the top of this guide identify the team members who have signed.
