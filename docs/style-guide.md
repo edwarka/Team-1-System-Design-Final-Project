@@ -11,6 +11,8 @@
 **Scope:** Week 8 demonstration build.
 **Personal sign-off:** No individual signature or meeting attendance is claimed.
 
+**Product Owner approval:** Approved by Michal Broniek for the portfolio on December 15, 2026.
+
 ## 1. Brand & Voice
 
 ### Brand principles
