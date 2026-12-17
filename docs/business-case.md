@@ -15,10 +15,13 @@
 > 
 >**Delivery Lead approval:** Approved by Kaleb Edwards for the portfolio on December 16, 2026.
 >
+> **Architecture Lead – Data & API Design approval:** Approved by Nasif Rahman for the portfolio on December 16, 2026.
+>
 >
 > **Filled-in Example:** `docs/examples/business-case-example.md`
 
 The Business Case answers one question: *should we do this at all?* Keep it to about one page — detailed requirements belong in the Spec.
+
 
 ---
 
