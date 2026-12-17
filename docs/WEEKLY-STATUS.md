@@ -165,3 +165,16 @@ This is the one file your instructor checks each week. Keep each entry short: so
 - **AI use:** *Copiolet used to develop build.*
 - **Change request:** *None*
 - **Instructor response:** **
+
+## Week [9] — [12/16/2026]
+
+- **Done:** 
+  - *Michal: Created recorded video and combined document.*
+  - *Delorean: Created recorded video and combined document.*
+  - *Kaleb: Created recorded video and combined document. Updated weekly status.*
+  - *Nasif: N/A*
+- **Blockers:** *Had trouble getting in contact with Nasif for his Section of Video.*
+- **Open questions:** *N/A*
+- **AI use:** *N/A*
+- **Change request:** *None*
+- **Instructor response:** **
