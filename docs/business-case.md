@@ -12,6 +12,9 @@
 > **Personal sign-off:** No individual sponsor signature or meeting attendance is claimed.
 >
 > **Architecture Lead approval:** Approved by DeLorean Wiggins for the portfolio on December 16, 2026.
+> 
+>**Delivery Lead approval:** Approved by Kaleb Edwards for the portfolio on December 16, 2026.
+>
 >
 > **Filled-in Example:** `docs/examples/business-case-example.md`
 

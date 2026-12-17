@@ -1,7 +1,7 @@
 # Vehicle Maintenance Tracker — Style Guide
 
 **When:** Week 2, alongside the Spec  
-**Owner:** Delivery Lead (whole team approves)  
+**Owner:** Delivery Lead  
 **Version:** 1.0
 
 **Approval status:** Approved for Week 8 demo.

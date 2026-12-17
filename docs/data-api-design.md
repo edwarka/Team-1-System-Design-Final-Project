@@ -15,6 +15,7 @@
 >
 > **Product Owner approval:** Approved by Michal Broniek for the portfolio on December 15, 2026.
 >
+>**Delivery Lead approval:** Approved by Kaleb Edwards for the portfolio on December 16, 2026.
 > **Filled-in Example:** `docs/examples/data-api-design-example.md`
 
 This document turns the Spec's nouns into data and its user actions into endpoints. If the built app and this document disagree, this document wins until it's deliberately changed. Unresolved questions go in the Spec's Open Questions.
