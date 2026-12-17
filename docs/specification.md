@@ -14,6 +14,8 @@
 >
 >**Delivery Lead approval:** Approved by Kaleb Edwards for the portfolio on December 16, 2026.
 >
+> **Architecture Lead – Data & API Design approval:** Approved by Nasif Rahman for the portfolio on December 16, 2026.
+>
 > **Scope:** Design only. Human acceptance and teammate verification are tracked separately in Tasks.
 >
 > **Project-level Week 8 demo authorization:** Granted 2026-12-09 local / 2026-12-10 UTC for documented demo decisions. This is not an individual owner approval.
