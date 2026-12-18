@@ -164,7 +164,7 @@ This is the one file your instructor checks each week. Keep each entry short: so
 - **Open questions:** *N/A*
 - **AI use:** *Copiolet used to develop build.*
 - **Change request:** *None*
-- **Instructor response:** **
+- **Instructor response:** *Approved*
 
 ## Week [9] — [12/16/2026]
 
